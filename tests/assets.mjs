@@ -20,9 +20,12 @@ async function assertReadingAndContact(page, name) {
 try {
   browser = await chromium.launch();
   for (const scenario of [
-    { name: 'mobile-standard-density', width: 390, deviceScaleFactor: 1,
+    { name: 'mobile-standard-density', width: 320, deviceScaleFactor: 1,
       expectedPortrait: '/portraits/joseph-tabalon-320.webp', checkPublicImages: true },
-    { name: 'mobile-high-density', width: 390, deviceScaleFactor: 3 },
+    { name: 'mobile-wide-standard-density', width: 390, deviceScaleFactor: 1,
+      expectedPortrait: '/portraits/joseph-tabalon-640.webp' },
+    { name: 'mobile-high-density', width: 390, deviceScaleFactor: 3,
+      expectedPortrait: '/portraits/joseph-tabalon-960.webp' },
     { name: 'desktop-high-density', width: 1440, deviceScaleFactor: 3 },
     { name: 'without-javascript', width: 390, deviceScaleFactor: 3, javaScriptEnabled: false },
     { name: 'unavailable-fonts', width: 390, deviceScaleFactor: 3, fontMode: 'failure' },
@@ -113,8 +116,8 @@ try {
         assert.equal(image.width, 0, 'A missing portrait uses its native alternative-text fallback');
         assert.equal(await portrait.getAttribute('alt'), 'Portrait of Joseph Tabalon',
           'A missing portrait retains actual alternative text without JavaScript');
-        assert.equal(image.renderedWidth, 148, 'The portrait reserves its width after failure');
-        assert.equal(image.renderedHeight, 148, 'The portrait reserves its height after failure');
+        assert.equal(Math.round(image.renderedWidth), 351, 'The portrait reserves its width after failure');
+        assert.equal(Math.round(image.renderedHeight), 213, 'The portrait reserves its height after failure');
       } else {
         assert(image.width > 0, `${name}: the portrait decodes`);
       }
@@ -122,7 +125,7 @@ try {
         `${name}: the browser selects a compressed portrait`);
       if (expectedPortrait) {
         assert.equal(image.source, expectedPortrait,
-          `${name}: the browser selects the standard-density mobile resource`);
+          `${name}: the browser selects the appropriate mobile resource`);
       }
       assert(image.renderedWidth > 0 && image.renderedHeight > 0,
         `${name}: the portrait has a visible layout`);

@@ -39,6 +39,12 @@ The export command also verifies the initial HTML, search and sharing metadata, 
 
 After a production deployment, complete the [production verification checklist](./docs/seo-release-checklist.md). It ties the deployed revision to the Contact, navigation, recovery, asset and discovery checks required before closing production-dependent work.
 
+## Web assets and bundle size
+
+Run `node scripts/prepare-branding.mjs` with Playwright Chromium installed to regenerate the sharing card and web favicon from the committed portrait and fonts. The native app icon is separate.
+
+After export, run `node scripts/measure-web-js.mjs dist` to total all JavaScript chunks, including lazy routes. An optional second argument sets a gzip byte limit. This local measurement uses gzip level 6 and may differ from hosted transfers. The web export enables two minifier passes through `SITE_WEB_EXPORT=1`.
+
 ## Release verification
 
 Run the same command that gates the Vercel build:
@@ -75,7 +81,7 @@ bun --no-env-file run test:browser
 The command discovers the browser suites in `tests/*.mjs`, serves `dist` on an
 ephemeral localhost port, and closes the server and browser afterward. The Contact
 regression checks text and links against the
-card and viewport at 320, 390, 768, 820, 912, 1024, and 1440 CSS pixels, at normal
+section and viewport at 320, 390, 768, 820, 912, 1024, and 1440 CSS pixels, at normal
 and 200% Contact text sizes. It also checks link destinations, filled Email me
 prominence, Secondary link presentation, hit targets, and keyboard order. Text
 sizes and line heights are doubled without widening the viewport; this is a
@@ -84,9 +90,10 @@ Contact text-reflow simulation, not browser zoom or a whole-site accessibility a
 The other suites cover responsive portrait selection, reading and contact while
 fonts are pending or fail, reserved portrait layout when its image is missing,
 JavaScript-disabled access, useful HTTP 404 recovery, page landmarks, and
-section focus through ordinary links, fragments, and browser history. A
-standard-density mobile case selects and decodes the 320-pixel portrait.
-Narrow-screen reflow checks double all rendered text and inspect text/link bounds,
+section focus through ordinary links, fragments, and browser history. The
+mobile tests cover all three portrait sizes.
+Narrow-screen reflow checks inspect resting text contrast and keyboard focus,
+double all rendered text and inspect text/link bounds,
 including clipping inside the page's scroll container; this remains a text-reflow
 simulation, not browser zoom. External evidence links must open their declared
 isolated tabs without changing the portfolio;
@@ -99,6 +106,8 @@ with the other Playwright engines:
 
 ```bash
 bunx playwright install firefox webkit
+NAVIGATION_BROWSER=firefox bun --no-env-file tests/reflow.mjs
+NAVIGATION_BROWSER=webkit bun --no-env-file tests/reflow.mjs
 NAVIGATION_BROWSER=firefox bun --no-env-file tests/navigation.mjs
 NAVIGATION_BROWSER=webkit bun --no-env-file tests/navigation.mjs
 ERROR_BROWSER=webkit bun --no-env-file tests/errors.mjs

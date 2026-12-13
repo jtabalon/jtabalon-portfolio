@@ -6,7 +6,7 @@ export function PortraitImage() {
       source={require('../../assets/images/icon.png')}
       accessibilityLabel="Portrait of Joseph Tabalon"
       contentFit="cover"
-      className="h-[148px] w-[148px] md:h-[330px] md:w-[280px]"
+      className="w-full aspect-[1.65] md:aspect-[1/1.04]"
     />
   );
 }

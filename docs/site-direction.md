@@ -8,11 +8,11 @@ The current public identity is **Senior Data Scientist**, centered on building m
 
 ## Editorial and content direction
 
-- Maintain the warm editorial foundation: off-white canvas, near-black text, spacious composition, hairlines, restrained surfaces, and limited monospace.
+- Use an off-white canvas, near-black text, cobalt accents, generous spacing and hairline dividers. Set Joseph’s name in large, tightly spaced type. Reserve monospace for compact labels and measurements.
 - Keep email as the only prominent filled action. Navigation, evidence, and professional-profile links remain Secondary links.
 - Keep the focused homepage structure: Hero, Published Work, Career Snapshot, About, and Contact.
 - Keep Work, About, and Contact directly accessible on mobile without introducing a menu.
-- Present the portrait in the Hero and omit availability, clearance, shorthand metadata, and public-resume download from the main message.
+- Keep the rectangular Hero portrait unobstructed, beside the name on desktop and above it on narrow screens. Omit availability, clearance, shorthand metadata, and public-resume download from the main message.
 - Use first person in Hero, About, and Contact; use concise neutral formatting for chronology and publication details.
 - Use Editorial motion only for purposeful feedback and a subtle one-time arrival. Exclude scroll reveals, parallax, pulsing, and delayed reading content.
 - Keep public content versioned with the application until a secure publishing system is genuinely needed.
@@ -49,6 +49,6 @@ Table 2 reports mean inference times of 418.46 seconds for SyN on CPU, 0.99 seco
 
 ## Current status
 
-The first-launch redesign, compact Published Work block, Editorial motion pass, and SEO/social-sharing pass are implemented and deployed. The public site is a static export with versioned content, and production behavior has been verified on desktop and mobile.
+The public site is a static export with versioned content. The December redesign includes a matching sharing card and favicon and a CPU inference comparison for LungQuant. Verify the [production checklist](seo-release-checklist.md) against the published revision after deployment.
 
 The next planned website addition is an original production-ML Case study with measurable outcomes, tracked in [GitHub issue #7](https://github.com/jtabalon/jtabalon-portfolio/issues/7). A CMS, public Blog, and resume download remain intentionally out of scope until separately defined.

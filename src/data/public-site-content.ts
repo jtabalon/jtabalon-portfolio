@@ -13,10 +13,8 @@ export const publicSiteContent = {
   name: 'Joseph Tabalon',
   role: 'Senior Data Scientist',
   hero: {
-    headline: 'Machine learning that holds up beyond the notebook.',
     valueProposition:
-      'I build machine-learning systems from rigorous modeling and evaluation through reliable, secure deployment.',
-    contactContext: 'About a senior production-ML role.',
+      'I build machine learning systems that hold up beyond the notebook, from rigorous evaluation to secure deployment.',
     emailLabel: 'Email me',
     emailHref: 'mailto:joseph@tabalon.io',
   },
@@ -30,11 +28,16 @@ export const publicSiteContent = {
     title: 'Published Work',
     publication: {
       name: 'LungQuant',
+      summary: 'Measuring air trapping in lung CT scans',
+      inference: [
+        { method: 'SyN', seconds: 418.46 },
+        { method: 'LungReg', seconds: 2.27 },
+      ],
       publicationTitle:
         'CNN-based Deformable Registration Facilitates Fast and Accurate Air Trapping Measurements at Inspiratory and Expiratory CT',
       publicationMeta: 'Radiology: Artificial Intelligence · 2022',
       contribution:
-        'As a co-author, Joseph made substantial coding contributions to the released LungQuant pipeline as part of the research team.',
+        'Our team evaluated how quickly and accurately LungReg aligned CT scans taken at inhalation and exhalation. I co-authored the paper, contributed to the statistical analysis and wrote code for LungQuant.',
       links: [
         {
           label: 'Read the peer-reviewed paper',
@@ -57,10 +60,10 @@ export const publicSiteContent = {
     entries: [
       {
         organization: 'VivSoft Technologies',
-        role: 'Data Scientist, progressing to Senior Data Scientist',
+        role: 'Data Scientist → Senior Data Scientist',
         period: '2021 — Present',
         description:
-          'A progression delivering production machine learning in security-conscious environments across modeling, data systems, and deployment.',
+          'Modeling, data systems and secure deployment for production machine learning.',
         link: null,
       },
       {
@@ -68,7 +71,7 @@ export const publicSiteContent = {
         role: 'Research Assistant',
         period: '2020 — 2022',
         description:
-          'Medical-imaging research contributing to the LungQuant published work.',
+          'Lung CT image registration and statistical analysis for the LungQuant study.',
         link: {
           label: 'View the published work',
           href: '/#work',
@@ -79,7 +82,7 @@ export const publicSiteContent = {
         role: 'Air Force Research Laboratory · California Air National Guard',
         period: '2020 — 2023',
         description:
-          'Machine-learning research and technical service in mission-focused environments.',
+          'Machine learning research and technical service.',
         link: null,
       },
     ],
@@ -92,16 +95,17 @@ export const publicSiteContent = {
   about: {
     id: 'about',
     title: 'About',
+    question: 'What happens after evaluation?',
     paragraphs: [
-      'I’m most interested in the work between a promising model and a dependable system. I move from problem framing, modeling, and evaluation into the data and deployment decisions that make machine learning useful in production.',
-      'I work through constraints early and in the open, partnering with product, engineering, and domain collaborators to understand tradeoffs, reduce surprises, and deliver systems people can trust.',
+      'I like working through that question early with the people who will build, use and maintain the system.',
+      'Which errors matter most? What can we measure? What would make us reconsider a deployment?',
     ],
   },
   contact: {
     id: 'contact',
     title: 'Contact',
     description:
-      'I’d be glad to hear about senior production-ML roles where careful modeling, evaluation, and deployment matter.',
+      'Hiring for a senior role in production ML?',
     emailLabel: 'Email me',
     emailAddress: 'joseph@tabalon.io',
     emailHref: 'mailto:joseph@tabalon.io',

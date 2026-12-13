@@ -6,13 +6,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        canvas: '#f5f0e7',
-        panel: '#fbf7f0',
-        ink: '#191512',
-        muted: '#6d6255',
-        line: '#d7ccb9',
-        accent: '#725a3d',
-        wash: '#efe7da',
+        canvas: '#f7f7f5',
+        panel: '#ffffff',
+        ink: '#141416',
+        muted: '#414147',
+        line: '#c5c5c3',
+        accent: '#2545ce',
+        wash: '#e9ecf8',
       },
       fontFamily: {
         body: ['Inter_400Regular', 'Arial', 'sans-serif'],

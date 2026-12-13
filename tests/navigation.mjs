@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium, firefox, webkit } from 'playwright';
 import { serveExport } from './helpers/serve-export.mjs';
+import { enterFirefoxScroller } from './helpers/keyboard.mjs';
 
 assert(await Bun.file('dist/index.html').exists(), 'Run bun run build:web first');
 const server = serveExport();
@@ -15,20 +16,6 @@ async function load(page, suffix = '') {
   await page.goto('about:blank');
   await page.goto(`${server.url.href}${suffix}`, { waitUntil: 'networkidle' });
   assert.equal(await page.evaluate(() => document.fonts.status), 'loaded', 'Font requests have settled before navigation checks');
-}
-
-async function enterFirefoxScroller(page) {
-  if (engine !== 'firefox') return;
-  // Firefox exposes overflow scrollers to the keyboard without an explicit
-  // tabindex. Preserve that native affordance before asserting link order.
-  await page.keyboard.press('Tab');
-  assert(await page.evaluate(() => {
-    const element = document.activeElement;
-    return element.tagName === 'DIV'
-      && !element.hasAttribute('tabindex')
-      && element.scrollHeight > element.clientHeight
-      && getComputedStyle(element).overflowY === 'auto';
-  }), 'Firefox retains its native keyboard-focusable scroll container');
 }
 
 async function checkDestination(page, id, nextLink, { keyboard = true } = {}) {

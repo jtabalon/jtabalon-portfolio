@@ -27,7 +27,7 @@ export default function RootLayout() {
         screenOptions={{
           headerShown: false,
           animation: 'fade',
-          contentStyle: { backgroundColor: '#f5f0e7' },
+          contentStyle: { backgroundColor: '#f7f7f5' },
         }}
       />
     </SafeAreaProvider>

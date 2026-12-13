@@ -69,7 +69,7 @@ The name, role, and positioning statement presented to search engines for the ca
 _Avoid_: SEO copy, search snippet
 
 **Social preview**:
-The restrained editorial card shown when the canonical site is shared: warm canvas, Joseph’s portrait, name, role, and “Machine learning that holds up beyond the notebook.”
+The sharing card pairs Joseph’s rectangular portrait with his name, role and “Machine learning that holds up beyond the notebook.” It uses the homepage’s off-white background, large type and cobalt accents.
 _Avoid_: Social card, link thumbnail
 
 **Public identity**:

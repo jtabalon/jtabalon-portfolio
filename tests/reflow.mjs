@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { serveExport } from './helpers/serve-export.mjs';
+import { enterFirefoxScroller } from './helpers/keyboard.mjs';
 
+const engine = process.env.NAVIGATION_BROWSER ?? 'chromium';
+const browserType = { chromium, firefox, webkit }[engine];
+assert(browserType, 'NAVIGATION_BROWSER must be chromium, firefox, or webkit');
 const server = serveExport();
 let browser;
 
 try {
-  browser = await chromium.launch();
+  browser = await browserType.launch();
   for (const width of [320, 390]) {
     for (const scale of [1, 2]) {
-      const name = `reflow-${width}-${scale * 100}pct`;
+      const name = `reflow-${engine}-${width}-${scale * 100}pct`;
       const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
       page.setDefaultTimeout(5000);
       page.setDefaultNavigationTimeout(10000);
@@ -39,6 +43,30 @@ try {
         // scroll container. Measure actual text fragments and visible link boxes.
         const issues = await page.evaluate(() => {
           const errors = [];
+          // The homepage uses opaque sRGB text on solid surfaces.
+          const luminance = color => {
+            const [r, g, b] = color.match(/\d+/g).map(value => {
+              const channel = Number(value) / 255;
+              return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          const checkContrast = (element, label) => {
+            let surface = element;
+            while (surface && getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)') {
+              surface = surface.parentElement;
+            }
+            const color = getComputedStyle(element).color;
+            const background = surface && getComputedStyle(surface).backgroundColor;
+            if (!color.startsWith('rgb(') || !background?.startsWith('rgb(')) {
+              errors.push(`${label}: unsupported contrast pair ${color} on ${background}`);
+              return;
+            }
+            const a = luminance(color);
+            const b = luminance(background);
+            const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+            if (ratio < 4.5) errors.push(`${label}: text contrast ${ratio.toFixed(2)}:1`);
+          };
           const check = (bounds, element, label) => {
             if (bounds.width <= 0 || bounds.height <= 0 || !element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
               errors.push(`${label} has no visible layout`);
@@ -59,6 +87,7 @@ try {
             if (['SCRIPT', 'STYLE'].includes(element.tagName)) continue;
             for (const node of element.childNodes) {
               if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) continue;
+              checkContrast(element, node.textContent.trim());
               const range = document.createRange();
               range.selectNodeContents(node);
               for (const bounds of range.getClientRects()) check(bounds, element, node.textContent.trim());
@@ -67,20 +96,37 @@ try {
           for (const link of document.querySelectorAll('a')) check(link.getBoundingClientRect(), link, link.textContent.trim());
           return errors;
         });
-        assert.deepEqual(issues, [], `${name}: text and links fit without horizontal clipping`);
+        assert.deepEqual(issues, [], `${name}: text contrast and horizontal fit`);
 
         const navigation = page.getByRole('navigation');
+        const tabTo = async link => {
+          const indicator = () => link.evaluate(element => {
+            const style = getComputedStyle(element);
+            return [style.boxShadow, style.outlineStyle === 'none' || style.outlineColor === 'rgba(0, 0, 0, 0)'
+              ? 'none' : style.outline];
+          });
+          const before = await indicator();
+          await page.keyboard.press('Tab');
+          const label = await link.innerText();
+          assert(await link.evaluate(element => element === document.activeElement),
+            `${name}: Tab reaches ${label}`);
+          const focused = await indicator();
+          assert(focused.some((value, i) => value !== 'none' && value !== before[i]),
+            `${name}: ${label} gains a keyboard focus indicator`);
+        };
+        await enterFirefoxScroller(page);
         for (const [label, id] of [['Work', 'work'], ['About', 'about'], ['Contact', 'contact']]) {
           const link = navigation.getByRole('link', { name: label, exact: true });
           assert.equal(await link.getAttribute('href'), `/#${id}`);
-          await page.keyboard.press('Tab');
-          assert(await link.evaluate(element => element === document.activeElement), `${name}: keyboard order reaches ${label}`);
+          await tabTo(link);
           await link.click({ trial: true });
         }
         const emails = page.getByRole('link', { name: 'Email me', exact: true });
         assert.equal(await emails.count(), 2, `${name}: both email actions remain available`);
-        await page.keyboard.press('Tab');
-        assert(await emails.first().evaluate(element => element === document.activeElement), `${name}: header navigation continues to Hero email`);
+        await tabTo(emails.first());
+        const headerCount = await navigation.getByRole('link').count();
+        const links = await page.getByRole('link').all();
+        for (const link of links.slice(headerCount + 1)) await tabTo(link);
         for (const email of await emails.all()) {
           assert.equal(await email.getAttribute('href'), 'mailto:joseph@tabalon.io');
           assert.notEqual(await email.evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0)', `${name}: Email me retains its filled surface`);

@@ -6,9 +6,27 @@ const canonicalUrl = 'https://www.josephtabalonjr.com';
 const description =
   'Senior Data Scientist building machine-learning systems from rigorous modeling and evaluation through reliable, secure deployment.';
 
-function findTag(tagName, key, value, html = indexHtml) {
-  const tags = html.match(new RegExp(`<${tagName}\\b[^>]*>`, 'g')) ?? [];
-  return tags.find((tag) => tag.includes(`${key}="${value}"`));
+function documentHead(html) {
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+  assert.ok(head, 'Discovery metadata requires a document head.');
+  return head[1];
+}
+
+const homeHead = documentHead(indexHtml);
+
+function matchingTags(html, tagName, key, value) {
+  const tags = html.match(new RegExp(`<${tagName}\\b[^>]*>`, 'gi')) ?? [];
+  return tags.filter(tag => readAttribute(tag, key) === value);
+}
+
+function findTag(tagName, key, value) {
+  return matchingTags(indexHtml, tagName, key, value)[0];
+}
+
+function uniqueHeadTag(tagName, key, value) {
+  const tags = matchingTags(homeHead, tagName, key, value);
+  assert.equal(tags.length, 1, `Expected exactly one ${value} tag in the homepage head.`);
+  return tags[0];
 }
 
 function readAttribute(tag, attribute) {
@@ -23,18 +41,19 @@ function robotsDirectives(html) {
 }
 
 assert.ok(
-  !robotsDirectives(indexHtml).some(directive => ['noindex', 'none'].includes(directive)),
+  !robotsDirectives(homeHead).some(directive => ['noindex', 'none'].includes(directive)),
   'The homepage must remain indexable in its initial HTML.',
 );
 
+assert.equal(homeHead.match(/<title\b/gi)?.length, 1, 'The homepage must have exactly one title.');
 assert.match(
-  indexHtml,
+  homeHead,
   /<title[^>]*>Joseph Tabalon \| Senior Data Scientist<\/title>/,
   'The exported homepage must contain its Search identity in the initial HTML.',
 );
 assert.match(
   indexHtml,
-  /Machine learning that holds up beyond the notebook\./,
+  /I build machine learning systems that hold up beyond the notebook,/,
   'The exported homepage must contain its hero content before hydration.',
 );
 
@@ -49,7 +68,7 @@ assert.equal(
   '/portraits/joseph-tabalon-320.webp 320w, /portraits/joseph-tabalon-640.webp 640w, /portraits/joseph-tabalon-960.webp 960w',
   'The portrait must offer appropriately sized resources before hydration.',
 );
-assert.equal(readAttribute(heroPortrait, 'sizes'), '(min-width: 768px) 280px, 148px');
+assert.equal(readAttribute(heroPortrait, 'sizes'), '(min-width: 1467px) 594px, (min-width: 768px) 40.5vw, 90vw');
 assert.equal(readAttribute(heroPortrait, 'width'), '1024');
 assert.equal(readAttribute(heroPortrait, 'height'), '1024');
 
@@ -92,10 +111,10 @@ for (const [family, filename] of webFonts) {
 assert.ok(fontBytes < 150 * 1024, 'Keep combined web-font delivery below 150 KiB.');
 assert.doesNotMatch(indexHtml, /\.ttf\b/, 'The web page must not preload native TTF resources.');
 
-const descriptionTag = findTag('meta', 'name', 'description');
+const descriptionTag = uniqueHeadTag('meta', 'name', 'description');
 assert.equal(readAttribute(descriptionTag, 'content'), description);
 
-const canonicalTag = findTag('link', 'rel', 'canonical');
+const canonicalTag = uniqueHeadTag('link', 'rel', 'canonical');
 assert.equal(readAttribute(canonicalTag, 'href'), `${canonicalUrl}/`);
 
 const expectedMeta = new Map([
@@ -104,13 +123,14 @@ const expectedMeta = new Map([
   ['og:description', description],
   ['og:url', `${canonicalUrl}/`],
   ['og:image', `${canonicalUrl}/social-preview.png`],
+  ['og:image:type', 'image/png'],
   ['og:image:width', '1200'],
   ['og:image:height', '630'],
   ['og:image:alt', 'Joseph Tabalon, Senior Data Scientist'],
 ]);
 
 for (const [property, content] of expectedMeta) {
-  const tag = findTag('meta', 'property', property);
+  const tag = uniqueHeadTag('meta', 'property', property);
   assert.equal(readAttribute(tag, 'content'), content, `${property} must be exported.`);
 }
 
@@ -123,16 +143,14 @@ const expectedTwitterMeta = new Map([
 ]);
 
 for (const [name, content] of expectedTwitterMeta) {
-  const tag = findTag('meta', 'name', name);
+  const tag = uniqueHeadTag('meta', 'name', name);
   assert.equal(readAttribute(tag, 'content'), content, `${name} must be exported.`);
 }
 
-const structuredDataMatch = indexHtml.match(
-  /<script\b[^>]*type="application\/ld\+json"[^>]*>([^<]+)<\/script>/,
-);
-assert.ok(structuredDataMatch, 'ProfilePage structured data must be exported.');
-
-const structuredData = JSON.parse(structuredDataMatch[1]);
+const identityScripts = [...indexHtml.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi)]
+  .filter(([, tag]) => readAttribute(tag, 'type') === 'application/ld+json');
+assert.equal(identityScripts.length, 1, 'Export only the approved ProfilePage structured data.');
+const structuredData = JSON.parse(identityScripts[0][2]);
 assert.deepEqual(structuredData, {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -160,8 +178,11 @@ assert.equal(
 
 const sitemapXml = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
 assert.match(sitemapXml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
-assert.match(sitemapXml, new RegExp(`<loc>${canonicalUrl}/</loc>`));
-assert.equal(sitemapXml.match(/<loc>/g)?.length, 1, 'Only the homepage is currently Indexable.');
+assert.deepEqual(
+  sitemapXml.match(/<loc\b[^>]*>[\s\S]*?<\/loc>/g),
+  [`<loc>${canonicalUrl}/</loc>`],
+  'Only the canonical homepage belongs in the sitemap.',
+);
 assert.doesNotMatch(sitemapXml, /<lastmod>|_sitemap/);
 
 await assert.rejects(
@@ -203,7 +224,7 @@ const exportedPages = htmlPages.filter(filename => filename !== 'index.html');
 for (const filename of exportedPages) {
   const html = await readFile(new URL(filename, exportDirectory), 'utf8');
   assert.ok(
-    robotsDirectives(html).includes('noindex'),
+    robotsDirectives(documentHead(html)).includes('noindex'),
     `${filename} must remain outside indexing, including when served directly.`,
   );
 }
