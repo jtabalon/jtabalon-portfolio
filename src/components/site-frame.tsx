@@ -17,7 +17,7 @@ function NavLink({ label, targetId }: { label: string; targetId: string }) {
   return (
     <Link href={href} asChild>
       <Pressable
-        className="motion-navigation cursor-pointer rounded-md px-2 py-2 hover:bg-wash focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:opacity-70 md:px-3"
+        className="motion-navigation min-h-[44px] min-w-[44px] justify-center cursor-pointer rounded-md px-2 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas md:px-3"
         onPress={(event) => scrollToSection(targetId, event)}>
         <Text className="font-body-medium text-[13px] text-ink md:text-sm">
           {label}
@@ -31,10 +31,10 @@ export function SiteFrame({ navigation, children, footer }: SiteFrameProps) {
   return (
     <SafeAreaView className="flex-1 bg-canvas">
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
-        <View className="mx-auto max-w-[1320px] w-[90%] pb-10 pt-4 md:pt-6">
+        <View className="mx-auto max-w-[1320px] w-[90%] pb-10 pt-3 md:pt-5">
           <View
             role="banner"
-            className="flex-row flex-wrap items-center justify-between gap-2 border-b border-line pb-4 md:gap-4 md:pb-6">
+            className="flex-row flex-wrap items-center justify-between gap-2 border-b border-line pb-3 md:gap-4 md:pb-5">
             <Text className="shrink font-body-semibold text-[30px] leading-9 text-ink tracking-[-0.08em]">
               JT<Text className="text-accent">.</Text>
             </Text>
