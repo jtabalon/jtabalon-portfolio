@@ -2,112 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Joseph Tabalon social preview</title>
+    <title>Joseph Tabalon | Senior Data Scientist</title>
     <link rel="icon" href="data:," />
     <style>
       @font-face {
-        font-family: 'Inter';
-        font-style: normal;
+        font-family: Inter;
         font-weight: 400;
-        src: url('../node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf');
+        src: url('../public/fonts/inter-400-latin.woff2');
       }
 
       @font-face {
-        font-family: 'Inter';
-        font-style: normal;
+        font-family: Inter;
         font-weight: 600;
-        src: url('../node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf');
+        src: url('../public/fonts/inter-600-latin.woff2');
       }
 
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
       body {
+        display: flex;
+        align-items: center;
+        gap: 68px;
+        box-sizing: border-box;
         width: 1200px;
         height: 630px;
         margin: 0;
-        overflow: hidden;
-      }
-
-      body {
-        background: #f5f0e7;
-        color: #191512;
-        font-family: 'Inter', sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      main {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 330px;
-        align-items: center;
-        gap: 76px;
-        width: 100%;
-        height: 100%;
-        padding: 72px 88px;
-      }
-
-      .copy {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .role {
-        margin: 0 0 20px;
-        color: #725a3d;
-        font-size: 24px;
-        font-weight: 600;
-        line-height: 1.25;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.055em;
-        line-height: 0.98;
-      }
-
-      .headline {
-        max-width: 640px;
-        margin: 38px 0 0;
-        font-size: 34px;
-        font-weight: 600;
-        letter-spacing: -0.025em;
-        line-height: 1.2;
-      }
-
-      .portrait-frame {
-        width: 330px;
-        height: 390px;
-        overflow: hidden;
-        border: 1px solid #d8cbb6;
-        border-radius: 32px;
-        background: #fbf7f0;
-        box-shadow: 0 24px 56px rgba(68, 50, 31, 0.12);
+        padding-left: 56px;
+        background: #f7f7f5;
+        color: #141416;
+        font: 600 26px Inter, sans-serif;
       }
 
       img {
-        display: block;
-        width: 100%;
-        height: 100%;
+        width: 490px;
+        height: 518px;
         object-fit: cover;
+      }
+
+      span {
+        color: #2545ce;
+      }
+
+      h1 {
+        margin: 25px 0 32px;
+        font-size: 139px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.075em;
+      }
+
+      p {
+        max-width: 495px;
+        margin: 0;
+        font: 400 30px/1.34 Inter, sans-serif;
+        letter-spacing: -0.03em;
       }
     </style>
   </head>
   <body>
+    <img src="../public/portraits/joseph-tabalon-960.webp" alt="Joseph Tabalon" />
     <main>
-      <section class="copy">
-        <p class="role">Senior Data Scientist</p>
-        <h1>Joseph Tabalon</h1>
-        <p class="headline">Machine learning that holds up beyond the notebook.</p>
-      </section>
-      <div class="portrait-frame">
-        <img src="../assets/images/icon.png" alt="Joseph Tabalon, Senior Data Scientist" />
-      </div>
+      <span>Senior Data Scientist</span>
+      <h1>Joseph<br />Tabalon<span>.</span></h1>
+      <p>Machine learning that holds up beyond the notebook.</p>
     </main>
   </body>
 </html>

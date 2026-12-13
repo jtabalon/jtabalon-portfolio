@@ -4,91 +4,108 @@
 
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  color: #191512;
-  background-color: #f5f0e7;
+  color: #141416;
+  background-color: #f7f7f5;
 }
 
 html,
 body,
 #root {
   min-height: 100%;
-  background-color: #f5f0e7;
+  background-color: #f7f7f5;
 }
 
 body {
   margin: 0;
-  color: #191512;
+  color: #141416;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: rgba(143, 117, 83, 0.2);
+  background: rgba(37, 69, 206, 0.2);
 }
 
-.motion-hero-entrance {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 240ms var(--ease-out),
-    transform 240ms var(--ease-out);
+.section-focus-target:focus-visible {
+  outline: 2px solid #2545ce;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
-@starting-style {
+@media (prefers-reduced-motion: no-preference) {
   .motion-hero-entrance {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-.motion-primary-contact {
-  transform: scale(1);
-  transition:
-    opacity 100ms var(--ease-out),
-    transform 100ms var(--ease-out);
-}
-
-.motion-primary-contact:active {
-  transform: scale(0.98);
-  transition-duration: 140ms;
-}
-
-.motion-secondary-link {
-  transition: opacity 100ms var(--ease-out);
-}
-
-.motion-secondary-link:active {
-  transition-duration: 120ms;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .motion-secondary-link:hover {
-    opacity: 0.7;
-    transition-duration: 120ms;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .motion-hero-entrance {
-    transform: none;
-    transition: opacity 160ms var(--ease-out);
+    transition: opacity 200ms var(--ease-out);
   }
 
   @starting-style {
     .motion-hero-entrance {
-      opacity: 0;
-      transform: none;
+      opacity: 0.88;
     }
   }
 
-  .motion-primary-contact {
-    transform: none;
-    transition: opacity 100ms var(--ease-out);
+  .motion-primary-contact,
+  .motion-navigation {
+    transition:
+      background-color 160ms var(--ease-out),
+      opacity 100ms var(--ease-out),
+      transform 120ms var(--ease-out);
   }
 
   .motion-primary-contact:active {
-    transform: none;
-    transition-duration: 100ms;
+    transform: scale(0.98);
+  }
+
+  .motion-secondary-link {
+    transition: opacity 120ms var(--ease-out);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-secondary-link:hover {
+    opacity: 0.75;
+  }
+}
+
+#root {
+  text-wrap-style: pretty;
+}
+
+#top .hero-summary,
+#root .section-title {
+  text-wrap-style: balance;
+}
+
+.hero-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: center top;
+}
+
+#top .hero-name {
+  font-size: 21vw;
+  line-height: 1.01;
+  letter-spacing: -0.075em;
+  overflow-wrap: anywhere;
+}
+
+#root .section-title {
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  line-height: 1.06;
+  padding: 0.12em 0.22em 0 0;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .hero-portrait {
+    aspect-ratio: 1 / 1.04;
+  }
+
+  #top .hero-name {
+    font-size: min(11.7vw, 10.625rem);
   }
 }
