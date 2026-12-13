@@ -56,7 +56,7 @@ function PrimaryEmailAction({
   return (
     <Link href={href} asChild>
       <Pressable
-        className="motion-primary-contact cursor-pointer rounded-full bg-accent px-6 py-3.5 hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:opacity-80">
+        className="motion-primary-contact cursor-pointer rounded-full bg-accent px-6 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
         <Text className="font-body-semibold text-base text-canvas">{label}</Text>
       </Pressable>
     </Link>
@@ -95,7 +95,7 @@ function SiteFooter() {
       </Text>
       <Link href="/#top" asChild>
         <Pressable
-          className="motion-secondary-link cursor-pointer rounded-sm px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:opacity-60"
+          className="motion-secondary-link min-h-[44px] min-w-[44px] justify-center cursor-pointer rounded-sm px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           onPress={(event) => scrollToSection('top', event)}>
           <Text className="font-body-medium text-xs text-ink underline decoration-line underline-offset-4">
             Back to top
@@ -222,7 +222,7 @@ export default function HomeRoute() {
               <Text className="max-w-2xl font-body text-sm leading-6 text-muted">
                 {publicSiteContent.publishedWork.publication.publicationTitle}
               </Text>
-              <View className="flex-row flex-wrap gap-x-6 gap-y-3">
+              <View className="flex-row flex-wrap gap-x-6 gap-y-1">
                 {publicSiteContent.publishedWork.publication.links.map((link) => (
                   <Link
                     key={link.href}
@@ -231,7 +231,7 @@ export default function HomeRoute() {
                     asChild>
                     <Pressable
                       {...externalLinkWebProps}
-                      className="motion-secondary-link cursor-pointer self-start max-w-full rounded-sm py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:opacity-60">
+                      className="motion-secondary-link min-h-[44px] min-w-[44px] justify-center cursor-pointer self-start max-w-full rounded-sm py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
                       <Text className="font-body-medium text-sm leading-5 text-ink underline decoration-line underline-offset-4">
                         {link.label}
                       </Text>
@@ -272,7 +272,7 @@ export default function HomeRoute() {
                     {entry.link ? (
                       <Link href={entry.link.href} asChild>
                         <Pressable
-                          className="motion-secondary-link cursor-pointer rounded-sm py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:opacity-60"
+                          className="motion-secondary-link min-h-[44px] min-w-[44px] justify-center cursor-pointer rounded-sm py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                           onPress={(event) => scrollToSection(publicSiteContent.publishedWork.id, event)}>
                           <Text className="font-body-medium text-sm text-ink underline decoration-line underline-offset-4">
                             {entry.link.label}
@@ -338,7 +338,7 @@ export default function HomeRoute() {
                   asChild>
                   <Pressable
                     {...externalLinkWebProps}
-                    className="motion-secondary-link cursor-pointer rounded-sm py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:opacity-60">
+                    className="motion-secondary-link min-h-[44px] min-w-[44px] justify-center cursor-pointer rounded-sm py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
                     <Text className="font-body-medium text-sm text-ink underline decoration-line underline-offset-4">
                       {publicSiteContent.contact.linkedInLabel}
                     </Text>

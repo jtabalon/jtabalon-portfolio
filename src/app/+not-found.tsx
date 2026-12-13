@@ -34,7 +34,7 @@ export default function NotFoundRoute() {
               </Text>
               <View className="items-start pt-2">
                 <Link href="/" asChild>
-                  <Pressable className="cursor-pointer rounded-md py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
+                  <Pressable className="motion-secondary-link min-h-[44px] min-w-[44px] justify-center cursor-pointer rounded-md py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
                     <Text className="font-body-medium text-base text-ink underline">
                       Return to homepage
                     </Text>

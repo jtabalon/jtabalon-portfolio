@@ -11,6 +11,24 @@ let browser;
 
 try {
   browser = await browserType.launch();
+  const touch = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  try {
+    await touch.goto(server.url.href, { waitUntil: 'networkidle' });
+    const work = touch.getByRole('navigation').getByRole('link', { name: 'Work' });
+    const background = () => work.evaluate(el => getComputedStyle(el).backgroundColor);
+    const resting = await background();
+    // Hit the new padding, outside the original 32px target.
+    await work.tap({ position: { x: 20, y: 3 } });
+    await touch.waitForURL('**/#work', { timeout: 5000 });
+    await touch.waitForFunction(() => document.activeElement === document.querySelector('#work h2'),
+      undefined, { timeout: 5000 });
+    await work.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+    assert.equal(await background(), resting, 'Touch navigation must not leave a pressed highlight');
+    console.log(`PASS touch-navigation-${engine}`);
+  } finally {
+    await touch.close();
+  }
+
   for (const width of [320, 390]) {
     for (const scale of [1, 2]) {
       const name = `reflow-${engine}-${width}-${scale * 100}pct`;
@@ -93,7 +111,14 @@ try {
               for (const bounds of range.getClientRects()) check(bounds, element, node.textContent.trim());
             }
           }
-          for (const link of document.querySelectorAll('a')) check(link.getBoundingClientRect(), link, link.textContent.trim());
+          for (const link of document.querySelectorAll('a')) {
+            const rect = link.getBoundingClientRect();
+            const label = link.textContent.trim();
+            check(rect, link, label);
+            if (rect.width < 44 || rect.height < 44) {
+              errors.push(`${label}: target is only ${rect.width} × ${rect.height}`);
+            }
+          }
           return errors;
         });
         assert.deepEqual(issues, [], `${name}: text contrast and horizontal fit`);
